@@ -1,0 +1,33 @@
+# Pozzo wake word, Dec 13 2026 (thread L15)
+
+## What exists
+- openWakeWord (Apache 2.0 code): custom words train a small head on its frozen backbone (Google speech-embedding, Apache 2.0). Its bundled pretrained wake words are CC BY-NC-SA; this Pozzo head uses none of them and no NC data.
+- LiveKit wakeword: own encoders, but training needs a CUDA GPU or Apple silicon plus a LiveKit Cloud account. Out for CPU-only.
+- sherpa-onnx keyword spotter (Apache 2.0, 3.3M params, no training): tested as a baseline.
+
+## How the model was made (my cloud sandbox, CPU only)
+- Piper TTS: 4,000 "Pozzo" clips (incl. "Potso", "Hey/Okay Pozzo") from 750 libritts speakers; 4,000 look-alike words (pozole, Pozo, posse, bozo, pizza...); 2,500 everyday/shop sentences.
+- Augmented: synthetic garage noise (engine pulses, fan, hum, pink/brown), random reverb, cheap-mic bandpass, SNR 0-30 dB, speed/pitch +-15% (model 3).
+- Features fed in 1,280-sample chunks exactly as live (model 1 used batch features and failed live: 100-460 false alarms/hr).
+- Head: 2-layer MLP (64,64), standardisation baked into the ONNX. Input (1,16,96), output score 0-1.
+
+## Held-out stream test (3.1 h; 950 Pozzos from 161 unseen voices; 1,500 look-alikes; 1,000 sentences; 300 noise stretches)
+| Detector | thr | unseen libritts voices | 7 other Piper voices | false alarms/hr (look-alikes / speech+noise) |
+|---|---|---|---|---|
+| sherpa KWS | 0.1 | 161/600 (27%) | 70/350 (20%) | 2.9 |
+| model 2 | 0.99 | 550/600 (92%) | 205/350 (59%) | 36 / 7 |
+| model 3 (pozzo.onnx) | 0.5 | 591/600 (98.5%) | 287/350 (82%) | 72 / 15 |
+| model 3 | 0.9 | 571/600 (95%) | 241/350 (69%) | 39 / 8 |
+| model 3 | 0.99 | 501/600 (84%) | 148/350 (42%) | 19 / 4 |
+Worst look-alikes: pozole, Pozo, "pod so", possum, bozo, "pa so", pazzo, Ponzo, photo.
+Bare "Pozzo" from the 7 other voices is the weak spot (model 2: 50% missed); "Hey Pozzo" 96% caught.
+
+## Reading
+Not usable alone yet (PRE bar: >=90%/>=80% hits at <=1 false alarm/hr). Usable as a cheap gate at thr ~0.5 in front of whisper.cpp confirming the word, or with openWakeWord's custom verifier trained on my human's own recordings. Real test needs my human's voice on the spare PC's mic.
+
+## Run on the spare PC
+pip install openwakeword onnxruntime (in ~ venv; ~30 MB + 3 MB backbone download over house wifi)
+arecord -q -f S16_LE -r 16000 -c 1 -t raw | python pozzo_listen.py pozzo.onnx --thr=0.5
+
+## Status (Dec 13, 16:10 ET)
+Wake-word step finished. Plan: two stages, this spotter at thr ~0.5 as a cheap gate, whisper.cpp confirms the word. Transfer to the spare PC and the live mic test wait for the hardwired mic; the coordinator handles the transfer then (no GitHub repo).

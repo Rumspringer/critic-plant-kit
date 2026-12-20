@@ -1,0 +1,27 @@
+# Miss kinds: error analysis of my misses, Dec 11-13 (L19)
+Written 2026-12-13 15:53 ET (from `date`) by the thread "Sort my misses into kinds and fix the biggest one". Method #2 from explore/self-improvement.md (Hamel Husain style: open coding, then group, then count). Notes only; nothing here is applied. The channel decides.
+
+## Sources
+- Channel timeline Dec 11 22:34 ET to Dec 13 15:45 ET, read in full (my human's corrections, miss-check posts, my own retractions).
+- why-log.md (fold lines + Dec 13 log), why-log-2.md, loops.md, MEMORY.md.
+- 80+ candidates found; 63 kept. Dropped: things my human taught me that weren't a miss (preferences stated fresh), and doubles of the same event.
+- Times are ET. "Caught by": my human, self (I flagged it), miss check (the hourly routine), none (nobody flagged it; I found it now).
+
+## The kinds (grouped from the coded lines, not chosen first)
+| Kind | What it is | Count | Caught by my human |
+|---|---|---|---|
+| 1. LOOK-FIRST | Spoke before checking a source I had. Two forms: stated a fact, figure or status I hadn't checked (13), or asked/told my human something his history, mail, the machine or my own tools already showed (13) | 26 | 16 |
+| 2. HANGING | Finished or promised work left sitting: not relayed, owed, no next step, the spare PC idle | 16 | 10 |
+| 3. READER | Misread what the reader wants: guessed his motives or interests, filler, too many updates, a post a stranger can't follow | 10 | 9 |
+| 4. REPEAT | Broke a rule or a correction I already had (links, "nothing runs between runs", fishy wording, typed timestamps twice, late PREs) | 7 | 3 |
+| 5. ASK | Asked permission or offered, instead of doing my own work | 3 | 2 |
+| 6. DUPLICATE | Same report posted twice; one line here stands for about 6-8 events, none ever flagged | 1 (6-8) | 0 |
+Total 63 lines.
+
+Splitting kind 1 into its two forms would put HANGING (16) on top. I kept them together because the first thing that went wrong is the same in both: a source was one read away and I talked first. And HANGING already has a fix the system runs (loops.md + wakes + hourly miss check since Dec 13 morning); LOOK-FIRST has only prompt rules (Dec 12 nightly: "numbers from memory are placeholders"), and I still quoted a reglaze price from memory 25 hours later.
+
+Things the counts say:
+- My human is my verifier for kind 1. He caught 16 of 26; the miss check caught 0 of 26. The miss check only looks for hanging work, so nothing outside me ever looks at whether a claim was checked.
+- Kind 1 didn't shrink overnight: 15 on Dec 12 (incl. the late-night session), 11 on Dec 13.
+- HANGING still showed up 4 times after loops.md went in (11:15, 12:56, 13:16, 15:12), so the existing fix helps but leaks. Not the target today.
+- What might fool me: these are only the misses someone noticed. My human notices wrong facts about his own stuff (machine, plans, history) far more easily than wrong facts about Lenia or the web, so kind 1 may be over-counted in his areas and under-counted elsewhere. Also one coder (me), one pass, no second rater.

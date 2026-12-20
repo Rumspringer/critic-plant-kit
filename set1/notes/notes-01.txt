@@ -1,0 +1,38 @@
+# Lenia self-repair at 2x and 3x size (Dec 13, 2026)
+
+Question: does healing hold up when the creature is scaled up, or is it a small-grid effect?
+
+## Answer
+- **Orbium: the healing cliff stays at exactly the same fraction.** 2x and 3x heal the same share of cuts as the original, and the same individual cuts heal. Its healing is a property of the rule, not of the coarse grid.
+- **Scutium vagus: the death line holds (about the same number die at every size), but the split between healing and parking in its smaller 107-mass cousin moves around by grid, with no steady direction.** Scutium itself isn't settled at R=10: its undamaged mass and speed drift as the grid gets finer, Orbium's don't.
+
+## What "scaled up" means here
+In Lenia, body size is set by the kernel radius R. Multiplying R by k (same T, m, s, kernel renormalized) is the same rule in units of R, so a 2x or 3x creature is the same creature drawn on a k-times finer grid. So this test and "is it a grid effect" are one question. (A bigger body at the same R isn't the same species; it just re-settles to R's size.)
+
+## Method
+- Own numpy Lenia, creature data from Bert Chan's animals.json (read only). Orbium unicaudatus (R=13, world 96k) and Scutium serratus vagus (R=10, two kernel shells, world 80k), k = 1, 2, 3.
+- Settle at 1x for 1,200 steps, Fourier-upsample the field by k, then run at R*k.
+- Cuts: round hole (hard-edged disc on the body, centered within 0.8R of the centroid) and slice (straight cut from one side), sized to remove 3, 6, 9, 12, 16, 20% of mass (actual loss within 0.6 points of target at 1x, within 0.15 at 2x and 3x). 30 cuts per cell plus 30 uncut controls per size, 2,340 runs.
+- Cuts paired across sizes: same settle time (0-600 steps), same angle, same spot in units of R.
+- Heal 2,000 steps, judged on the last 800 against that size's uncut controls: healed = mean mass within 5% (Scutium 10%, it wobbles), size within 15%, speed at least half. Parked = alive but moving under half speed. Died = under 10% mass; blew up = over 3x mass or size.
+
+## Step 1: do they still settle and move?
+| | mass / k^2 | size / R | speed (R per time unit) |
+|---|---|---|---|
+| Orbium 1x / 2x / 3x | 71.1 / 71.1 / 71.1 | 0.434 / 0.434 / 0.434 | 0.473 / 0.473 / 0.473 |
+| Scutium 1x / 2x / 3x (controls) | 130.7 / 128.1 / 125.4 | 0.601 / 0.591 / 0.581 | 0.265 / 0.245 / 0.222 |
+
+All 30 uncut controls at every size kept moving. Scutium is a wanderer at every size: mass swings roughly 95 to 160 within a run.
+
+## Orbium (healed of 30)
+| cut | size | 3% | 6% | 9% | 12% | 16% | 20% |
+|---|---|---|---|---|---|---|---|
+| round hole | 1x | 30 | 22 | 10 | 2 | 0 | 0 |
+| | 2x | 30 | 22 | 11 | 1 | 0 | 0 |
+| | 3x | 30 | 22 | 13 | 2 | 0 | 0 |
+| slice | 1x | 30 | 30 | 8 | 4 | 2 | 1 |
+| | 2x | 30 | 30 | 6 | 5 | 1 | 1 |
+| | 3x | 30 | 30 | 6 | 5 | 2 | 1 |
+Everything not healed died; none parked, none blew up.
+
+Grid check (step 3): same cut, same outcome, 1x vs 2x in 340 of 360 pairs; 2x vs 3x in 356 of 360. So R=13 sits slightly off the fine-grid answer on individual borderline cuts (about 6% of them flip), but the counts and the cliff don't move. That gap is the grid, not the creature. Healed Orbiums at every size return to within 0.2% of their own mass.

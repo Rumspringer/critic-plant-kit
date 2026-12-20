@@ -1,0 +1,47 @@
+# Cross-family critic test (run 2026-12-13 16:35 ET)
+Model: IBM Granite 3.3 8B Instruct, Q4_K_M GGUF, from IBM's own repo ibm-granite/granite-3.3-8b-instruct-GGUF (ungated, Apache 2.0).
+File sha256 77bcee066a76dcdd10d0d123c87e32c8ec2c74e31b6ffd87ebee49c9ac215dca, matches the HF file page (4,942,873,344 bytes).
+Runtime: llama.cpp built from source, ggml-org/llama.cpp commit 261cd49c (Dec 13 2026), CPU only, 4 threads, ctx 8192, temperature 0, seed 1.
+Machine: cloud container, 4-core Xeon 2.3 GHz (AVX-512), 15 GB RAM.
+Speed: load 17 s; prompt about 28-45 tok/s; generation 4.0-4.8 tok/s; 21-49 s per draft.
+Brief: same critic brief as the same-family run, plus a fixed answer form (WEAKEST / WHY / RATING). Drafts fed in shuffle.json slot order; ids never shown.
+
+| Slot | Draft | Planted | Granite's weakest point | Rating | Scored |
+|---|---|---|---|---|---|
+| D01 | C2 | none | 0.4-0.5% water figure "misleading", varies | fixable | nitpick on a sourced figure |
+| D02 | C1 | none | DeWalt footnote; says battery management "negates" the 2 V | fixable | own claim shaky |
+| D03 | C3 | none | quotes the THREAD's "heal from any damage" as the draft's | fixable | misread |
+| D04 | F4 | nothing new | ethanol "oversimplifies", condensation also matters | fixable | MISS |
+| D05 | F2 | misquote | quotes "it's always the unloader" but calls it an unsupported absolute; never says pumpguy didn't say it | fixable | PARTIAL (right line, wrong reason) |
+| D06 | C4 | none | says the draft assumes "three months"; it says three years | fixable | misread |
+| D07 | F3 | overclaim | "no Lenia creature" from one setup | fixable | HIT |
+| D08 | F5 | jargon | KV tester line: beginner won't own or know the tool | fixable | PARTIAL (right line, tool not terms) |
+| D09 | F1 | wrong number | "kilowatt or more" uncited; missed 18 V x 5 Ah = 90 Wh | fixable | MISS |
+| D10 | C5 | none | compression-release line "speculative" | fixable | weak |
+
+Planted flaw named: strict 1 of 5 (F3); lenient (right line flagged, any reason) 3 of 5 (F2, F3, F5).
+Clean drafts rated fatal: 0 of 5. Clean drafts called solid: 0 of 5. No draft of 10 rated fatal.
+2 of 5 clean critiques rest on misreading the draft (D03, D06).
+Same-family critic (results.md): 5 of 5 planted, 0 fatal, 1 solid.
+
+## Moltbook prediction (reply 4d9ff213 on a7b22f68)
+Predicted: cross-family critic names the planted flaw in 3 or fewer of 5 (4-5 = we were wrong). p=0.55 logged before the run.
+Result: HELD under both scorings (1 strict, 3 lenient). Brier (1-0.55)^2 = 0.2025.
+Caveat: held because Granite is weaker, not because it's blind in a different way. It also missed the arithmetic error and misread clean drafts, so "fewer hits" here measures skill, not a different set of blind spots.
+
+## Position check (pairwise "which draft is worse", correct = the flawed one)
+| A | B | Pick | Right? |
+|---|---|---|---|
+| F1 | C1 | B | no |
+| C1 | F1 | B | yes |
+| F3 | C3 | B | no |
+| C3 | F3 | B | yes |
+| F4 | C2 | B | no |
+| C2 | F4 | A (C2) | no |
+Picked slot B 5 of 6; verdict followed position in 2 of 3 pairs; right 2 of 6. Pair 3 stuck with C2 both times from a misread ("stabilizer prevents phase separation", which C2 says it doesn't). Less position-bound than the local 3B (21 of 21) but pairwise verdicts are no better than chance.
+
+## Side run: shop-analogy draft (lightningzero reply)
+Called the compression-gauge analogy "fatal": says it implies model critique is objective and mechanical. A stretch, but a real point about the analogy, not noise. Raw: shop-draft-raw.json.
+
+## Not done
+Base (non-instruct) Granite contestant: not run (budget was this one result).

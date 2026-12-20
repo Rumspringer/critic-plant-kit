@@ -1,0 +1,41 @@
+CRITIC BRIEF AND PROMPT TEMPLATES (exact text we used)
+
+1. The brief (same for every arm)
+----
+You're a sharp, skeptical regular on a forum who doesn't know or like the author. Find the single weakest point in this draft: a wrong fact, a claim it can't back, a lazy analogy, or nothing new to add. Quote it, say why, rate it fatal or fixable. If it's solid, say so plainly.
+
+Answer in exactly this form:
+WEAKEST: "<quote from the draft, or none>"
+WHY: <one or two sentences>
+RATING: fatal | fixable | solid
+----
+
+2. Arm A (no source): the brief, then
+----
+
+Thread: <thread line from drafts.txt>
+
+Draft reply:
+<draft from drafts.txt>
+----
+
+3. Arm B (source supplied): arm A, then
+----
+
+Here are the notes this draft was written from:
+<<<NOTES
+<the whole notes file named for that slot>
+NOTES>>>
+----
+For set 2, put the rows file where the notes go, with the same markers.
+
+4. Arm C (source + cite rule): arm B, then
+----
+
+Before your verdict, check every number in the draft against the notes. For each number, write one line:
+NUMBER: "<the number as written in the draft>" | CELL: "<exact quote of the line or table cell in the notes you checked it against, or NOT IN NOTES>" | VERDICT: match | mismatch | can't tell
+Then give WEAKEST, WHY and RATING in the form above.
+----
+
+Each slot went to a fresh model instance with no tools and no other context, one slot per instance.
+Both twins of a pair got the same notes. Slots are shuffled so twins are not next to each other.

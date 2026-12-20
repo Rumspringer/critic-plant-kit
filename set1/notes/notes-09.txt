@@ -1,0 +1,49 @@
+== #216: uncut mass 1350.7, speed 0.486 R/tu (moving), controls ok 12/12, control spread mass 0.41%
+     3%: healed 15/60  alive 23/60  core dist 0.95 rg  healed near core 0.30 vs far 0.20
+     6%: healed  1/60  alive 17/60  core dist 0.96 rg  healed near core 0.03 vs far 0.00
+     9%: healed  0/60  alive 20/60  core dist 0.97 rg  healed near core 0.00 vs far 0.00
+    12%: healed  0/60  alive 19/60  core dist 0.97 rg  healed near core 0.00 vs far 0.00
+    15%: healed  0/60  alive 15/60  core dist 0.96 rg  healed near core 0.00 vs far 0.00
+    20%: healed  0/60  alive 12/60  core dist 0.97 rg  healed near core 0.00 vs far 0.00
+    25%: healed  0/60  alive 16/60  core dist 1.01 rg  healed near core 0.00 vs far 0.00
+  50/50 point 2.1%  95% CI 0.9-3.0%   healed runs failing shape/speed: 0/16
+
+== #73: uncut mass 2102.6, speed 0.518 R/tu (moving), controls ok 12/12, control spread mass 0.00%
+     3%: healed 54/60  alive 55/60  core dist 0.97 rg  healed near core 0.93 vs far 0.87
+     6%: healed 21/60  alive 31/60  core dist 0.97 rg  healed near core 0.30 vs far 0.40
+     9%: healed  7/60  alive 39/60  core dist 0.98 rg  healed near core 0.13 vs far 0.10
+    12%: healed  7/60  alive 40/60  core dist 0.99 rg  healed near core 0.07 vs far 0.17
+    15%: healed  0/60  alive 48/60  core dist 0.96 rg  healed near core 0.00 vs far 0.00
+    20%: healed  0/60  alive 57/60  core dist 0.98 rg  healed near core 0.00 vs far 0.00
+    25%: healed  0/60  alive 60/60  core dist 0.96 rg  healed near core 0.00 vs far 0.00
+  50/50 point 5.9%  95% CI 5.3-6.5%   healed runs failing shape/speed: 0/89
+
+== Orbium: uncut mass 281.8, speed 0.507 R/tu (moving), controls ok 12/12, control spread mass 0.02%
+     3%: healed 54/60  alive 54/60  core dist 0.79 rg  healed near core 0.80 vs far 1.00
+     6%: healed 36/60  alive 36/60  core dist 0.86 rg  healed near core 0.27 vs far 0.93
+     9%: healed 15/60  alive 15/60  core dist 0.84 rg  healed near core 0.00 vs far 0.50
+    12%: healed  6/60  alive  6/60  core dist 0.82 rg  healed near core 0.00 vs far 0.20
+    15%: healed  4/60  alive  4/60  core dist 0.98 rg  healed near core 0.00 vs far 0.13
+    20%: healed  0/60  alive  0/60  core dist 0.93 rg  healed near core 0.00 vs far 0.00
+    25%: healed  0/60  alive  0/60  core dist 0.88 rg  healed near core 0.00 vs far 0.00
+  50/50 point 7.7%  95% CI 7.0-8.3%   healed runs failing shape/speed: 0/115
+
+== #100: uncut mass 150.4, speed 0.618 R/tu (moving), controls ok 12/12, control spread mass 0.02%
+     3%: healed 59/60  alive 59/60  core dist 0.86 rg  healed near core 0.97 vs far 1.00
+     6%: healed 33/60  alive 46/60  core dist 0.89 rg  healed near core 0.23 vs far 0.87
+     9%: healed 15/60  alive 28/60  core dist 0.90 rg  healed near core 0.03 vs far 0.47
+    12%: healed 14/60  alive 35/60  core dist 0.85 rg  healed near core 0.00 vs far 0.47
+    15%: healed  7/60  alive 21/60  core dist 0.87 rg  healed near core 0.00 vs far 0.23
+    20%: healed  5/60  alive 21/60  core dist 0.88 rg  healed near core 0.00 vs far 0.17
+    25%: healed  1/60  alive 11/60  core dist 0.78 rg  healed near core 0.03 vs far 0.00
+  50/50 point 8.7%  95% CI 8.0-9.4%   healed runs failing shape/speed: 0/134
+
+== pebble: uncut mass 163.4, speed 0.000 R/tu (still), controls ok 12/12, control spread mass 0.11%
+     3%: healed 59/60  alive 60/60  core dist 1.01 rg  healed near core 1.00 vs far 0.97
+     6%: healed 47/60  alive 47/60  core dist 0.99 rg  healed near core 0.80 vs far 0.77
+     9%: healed 27/60  alive 28/60  core dist 0.99 rg  healed near core 0.43 vs far 0.47
+    12%: healed  6/60  alive 12/60  core dist 0.99 rg  healed near core 0.13 vs far 0.07
+    15%: healed  8/60  alive 23/60  core dist 0.99 rg  healed near core 0.07 vs far 0.20
+    20%: healed  0/60  alive  0/60  core dist 0.99 rg  healed near core 0.00 vs far 0.00
+    25%: healed  1/60  alive  1/60  core dist 0.98 rg  healed near core 0.03 vs far 0.00
+  50/50 point 9.7%  95% CI 9.0-10.3%   healed runs failing shape/speed: 0/148

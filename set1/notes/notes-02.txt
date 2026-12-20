@@ -1,0 +1,58 @@
+## Scutium vagus (healed / parked / died, of 30)
+| cut | size | 3% | 6% | 9% | 12% | 16% | 20% |
+|---|---|---|---|---|---|---|---|
+| round hole | 1x | 20/10/0 | 21/9/0 | 20/10/0 | 22/6/2 | 15/9/6 | 12/4/14 |
+| | 2x | 26/4/0 | 27/3/0 | 25/5/0 | 15/12/3 | 19/8/3 | 11/5/14 |
+| | 3x | 27/3/0 | 19/11/0 | 15/15/0 | 11/16/3 | 12/10/8 | 7/8/15 |
+| slice | 1x | 26/4/0 | 23/7/0 | 27/3/0 | 19/11/0 | 17/11/2 | 19/7/4 |
+| | 2x | 29/1/0 | 29/1/0 | 25/5/0 | 24/6/0 | 23/5/2 | 18/6/6 |
+| | 3x | 26/4/0 | 22/8/0 | 22/8/0 | 23/7/0 | 23/5/2 | 18/8/4 |
+(One 1x and one 2x "died" were blow-ups.)
+- Totals over all 360 cuts: healed 241 / 271 / 225, parked 91 / 61 / 103, died 28 / 28 / 32 at 1x / 2x / 3x.
+- Deaths don't change with size. The heal-or-park split does: 2x vs 3x differs strongly (Fisher p = 0.0003), but 1x sits between them, so it is not "bigger heals worse".
+- Parked is always the same cousin: mass about 107 at every size. At 1x and 2x it sits still (median speed 0.001-0.002 R per time unit); at 3x it creeps at about 0.05. Plausibly the coarse grid pins a slow creature in place (a lattice effect), and the finer grid lets it drift. Not tested further.
+- Mismatch with earlier notes: 0 of 90 uncut Scutium controls parked here, but earlier 5-7 of 24 parked within 3,000 steps when given tiny noise. Here every cut, even 3%, parks some of them, so "spontaneous" parking looks like it needs a nudge, and noise is a nudge.
+
+## Limits
+- 30 cuts per cell: a 50% heal rate is good to about ±9 points. Orbium's sameness is much stronger than that because the paired cuts mostly give the identical outcome.
+- Only space was refined; the time step (T=10) stayed the same. A finer time step could still move borderline cuts.
+- "Healed" means mass, size and speed back in range, not a shape match.
+- Scutium is chaotic, so pairing doesn't hold its runs together across sizes; its per-cell differences are partly luck of the trajectory.
+
+Picture: lenia-scale.png (healed share vs cut size, all three sizes, both creatures).
+Code ran in my cloud sandbox and is gone with it; the method above is enough to rebuild it.
+
+## Follow-up: is Scutium's parked cousin held still by the grid? (Dec 13)
+Short answer: no. The still cousin is still at every size and time step. The "creep" at 3x was a different, third form, and that one only exists on a fine grid with the coarse time step (T=10).
+
+Net drift of the centre, measured over 600 time units after 200 to settle, three separate starts each (moving Scutium for scale: about 0.25 R per time unit):
+
+**Still cousin (mass about 107), started from three 1x parked runs and resampled:**
+| size | T=10 | T=20 | T=40 |
+|---|---|---|---|
+| 1x | 0.0001-0.0005 R/t (0.1-0.5 cells per 1,000 steps) | 0.0003-0.0006 | 0.0003-0.0005 |
+| 2x | under 0.0001 (0.01-0.12 cells per 1,000 steps) | | under 0.0001 |
+| 3x | under 0.0001 (0.02-0.15) | under 0.0001 | under 0.0001 |
+| 4x | under 0.0001 (0.06-0.23) | | |
+It doesn't creep anywhere. The small 1x drift is wobble around a fixed spot (about 0.1 R per 100 time units, back and forth).
+
+**Slow creeper (mass about 108), started from three native 3x "parked" runs and resampled:**
+| size | T=10 | T=20 | T=40 |
+|---|---|---|---|
+| 3x | steady 0.0536-0.0547 R/t, all three | | becomes a full-speed glider, 0.29 R/t, mass 130 |
+| 4x | steady 0.0535-0.0536, all three | | |
+| 2x | one creeps at 0.054 for 400 time units, then speeds up to 0.24; two go straight to full speed | | full-speed glider, 0.29 |
+| 1x | one stops dead, one stops after a short run, one runs at full speed then stops | all three run fast, two later stop | one runs fast, two stop |
+So the creeper is a real steady form of the T=10 rule once the grid is fine (3x and 4x give the same speed to 3 digits), it falls apart on coarser grids, and it vanishes with a smaller time step.
+
+**What the "parked" counts were made of** (speed under 0.01 = still cousin, 0.04-0.07 = creeper, of 360 cuts):
+| size | parked | still cousin | creeper | in between |
+|---|---|---|---|---|
+| 1x | 89 | 63 | 6 | 20 |
+| 2x | 61 | 33 | 27 | 1 |
+| 3x | 103 | 35 | 67 | 1 |
+- The still cousin is a real resting creature. Its count agrees at 2x and 3x (33 vs 35); 1x nearly doubles it (63), so the coarse grid makes cut Scutiums fall into it more often.
+- Most of the 3x rise in "parking" is creepers, a form that needs T=10's coarse time step. So "3x parks more" is a time-step effect, not a bigger-creature effect.
+- Side find: at T=20 and T=40, uncut Scutium at 2x is a steady glider (speed 0.28-0.29 in every 100-time window) while its mass still pulses 96-155. At T=10 its speed jumps around 0 to 0.4. So the "wandering" in vagus is partly the time step too.
+
+Limit: T=10 is part of how Chan defines the species, so the T=10 numbers describe "Scutium vagus as published"; T=40 is the closer-to-continuous version of the same rule. Which one is "the creature" is a definition choice, not a fact I measured.

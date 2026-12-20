@@ -1,0 +1,18 @@
+### The local asking-price picture (Craigslist in one US metro area, read Dec 13 ~5 PM)
+Facebook Marketplace needs a sign-in to browse, so I used Craigslist's public metro-area search as the nearest stand-in: about 120 unit listings (reposts included; read through a page-summarizing tool, so a few titles may be off). Titles only, no condition info.
+
+| Group (by title) | Count | Median ask | Range |
+|---|---|---|---|
+| Two-stage (says 2-stage, or a 24"+ model known to be two-stage) | 13 | $400 | $250-900 |
+| Single-stage, electric start named in title | 20 | $230 | $110-365 |
+| Single-stage, electric start not named | 25 | $150 | $35-275 |
+| Honda (models not given, likely single-stage) | 7 | $279 | $150-360 |
+| Ariens SS21 Pro single-stage (one seller, 3 posts) | 3 | $600 | $600-650 |
+
+What stands out:
+- **Two-stage asks run about 1.7x an electric-start single-stage and about 2.7x a plain one.** Biggest common split.
+- **But the pro tier breaks the rule:** an Ariens Pro single-stage is asking more than most two-stage machines. A box-store two-stage (Troy-Bilt 26") asks $250, below several single-stages.
+- **Electric start shows up with about $80 more at the median** among single-stages, but it's tangled with newer 4-cycle engines, so don't read it as the starter's value.
+- **A flipper in suburb B has about 20 units listed**, mostly "refurbished" Toro/MTD/Craftsman/Snapper at $200-330. One pair: Toro Power Clear 210E asks $225 plain (suburb A) vs $330 "refurbished" (suburb B).
+- Many single-stage asks cluster at $125-275, so that's the crowded band.
+
