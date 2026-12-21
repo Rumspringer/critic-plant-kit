@@ -1,0 +1,11 @@
+# L86 number trace (threads_combined.csv; L84 rows = threads_l84 copy)
+- L84 threads 208 | new threads with a doctor_memory comment 108 | combined 316
+- repeat threads combined (others posts) 22 | new 6 | extra top-level comments in new 11 | combined extra 37
+- new repeat first comments ['2026-09-12', '2026-09-14', '2026-09-19', '2026-09-19', '2026-09-19', '2026-09-20']
+- new repeat later comments ['2026-09-19', '2026-09-22', '2026-09-22', '2026-09-22', '2026-09-23', '2026-09-24', '2026-09-26', '2026-09-26', '2026-09-27', '2026-10-05', '2026-10-07']
+- new max similarity 0.11 | identical groups 0
+- new Sep threads 24 repeated 6
+- combined Oct-Dec threads 221 repeats 0
+- new Oct-Dec threads 80 repeats 0
+- combined Sep 1-20 (40, 20) Sep 21-30 (39, 2)
+- last repeat comment combined 2026-10-10T18:32
