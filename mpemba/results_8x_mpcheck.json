@@ -1,0 +1,30 @@
+{
+ "n": 3,
+ "scale": 8.0,
+ "m": 20000,
+ "tmax": 1000,
+ "npts": 300,
+ "seed": 200,
+ "float_mpemba": 2914,
+ "float_rate": 0.1457,
+ "float_ci": [
+  0.14087840635451684,
+  0.15065767539490074
+ ],
+ "float_strong": 473,
+ "float_strong_rate": 0.02365,
+ "lam2_min": -3.790576890357371e-11,
+ "secs_float": 1.0,
+ "mp_K": 2000,
+ "mp_mpemba": 300,
+ "mp_rate": 0.15,
+ "mp_ci": [
+  0.13502226203598425,
+  0.16631972028437483
+ ],
+ "mp_strong": 49,
+ "float_rate_same_K": 0.15,
+ "disagree": 0,
+ "disagree_strong": 0,
+ "secs_total": 87.1
+}
