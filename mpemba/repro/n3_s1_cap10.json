@@ -1,0 +1,18 @@
+{
+ "n": 3,
+ "scale": 1.0,
+ "m": 20000,
+ "tmax": 10.0,
+ "npts": 300,
+ "seed": 20261224,
+ "float_mpemba": 881,
+ "float_rate": 0.04405,
+ "float_ci": [
+  0.04129247413613212,
+  0.04698264997802803
+ ],
+ "float_strong": 425,
+ "float_strong_rate": 0.02125,
+ "lam2_min": -0.06790937328953003,
+ "secs_float": 1.0
+}

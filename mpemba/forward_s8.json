@@ -1,0 +1,8 @@
+{
+ "scale": 8.0,
+ "seed": 200,
+ "K": 200,
+ "start_farther": 200,
+ "closer_8": 198,
+ "closer_16": 198
+}
