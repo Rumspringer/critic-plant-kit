@@ -39,4 +39,4 @@ for i in idx:
   res['closer_8']+=int(dist(ph,8*tau)<dist(pw,8*tau))
   res['closer_16']+=int(dist(ph,16*tau)<dist(pw,16*tau))
 print(json.dumps(res))
-json.dump(res,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..',f'forward_s{int(scale)}.json','w'),indent=1)
+json.dump(res,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..',f'forward_s{int(scale)}.json'),'w'),indent=1)

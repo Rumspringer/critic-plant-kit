@@ -10,4 +10,4 @@ for s in [1.0,2.0,4.0,8.0]:
     for r in rts: cnt[r]+=int(M.flags_from_a2(a2,r)[0].sum())
     m+=20000
   out[str(s)]={str(r):cnt[r]/m for r in rts}; print(s,out[str(s)])
-json.dump(dict(note='rate with reversal depth at least rtol (relative to running max); n=3, seeds 200-204 x 20k',results=out),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','depth.json','w'),indent=1)
+json.dump(dict(note='rate with reversal depth at least rtol (relative to running max); n=3, seeds 200-204 x 20k',results=out),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','depth.json'),'w'),indent=1)

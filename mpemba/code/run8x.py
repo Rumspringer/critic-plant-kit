@@ -10,4 +10,4 @@ for s in [8.0, 4.0]:
   lo,hi=M.wilson(k,m); slo,shi=M.wilson(ks,m)
   out[str(s)]=dict(m=m,mpemba=k,rate=k/m,ci=[float(lo),float(hi)],strong=ks,strong_rate=ks/m,strong_ci=[float(slo),float(shi)])
   print(s,out[str(s)])
-json.dump(dict(note='n=3, seeds 200-204 x 20000, log grid 300 pts T in (1,1000], float64 eigh',results=out),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','results_8x_float.json','w'),indent=1)
+json.dump(dict(note='n=3, seeds 200-204 x 20000, log grid 300 pts T in (1,1000], float64 eigh',results=out),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','results_8x_float.json'),'w'),indent=1)
